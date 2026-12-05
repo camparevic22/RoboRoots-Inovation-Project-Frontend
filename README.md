@@ -1,120 +1,58 @@
-# RoboRoots backend
+# RoboRoots frontend
 
-REST API za RoboRoots, aplikaciju za deljenje objava: nalozi, objave, lajkovi, komentari i obaveštenja. Napravljen u FastAPI-ju, sa PostgreSQL bazom.
+Veb aplikacija tima RoboRoots za deljenje objava: nalozi, objave sa slikama, lajkovi, komentari i obaveštenja. Napisana je u čistom HTML-u, CSS-u i JavaScript-u, bez frameworka i build koraka.
 
-Frontend: [RoboRoots-Inovation-Project-Frontend](https://github.com/camparevic22/RoboRoots-Inovation-Project-Frontend)
+Backend: [RoboRoots-Inovation-Project-Backend](https://github.com/camparevic22/RoboRoots-Inovation-Project-Backend)
 
-## Tehnologije
+## Funkcije
 
-- Python 3.11 ili noviji
-- FastAPI i Uvicorn
-- PostgreSQL (psycopg 3)
-- python-dotenv
+- Registracija, prijava i odjava
+- Feed objava koji se učitava dok skroluješ (po 20)
+- Nova objava: naslov, opis (do 500 znakova) i opciona slika (do 5 MB)
+- Lajkovi i komentari
+- Brisanje sopstvenih objava iz feeda
+- Stranica "Moje objave"
+- Obaveštenja o lajkovima i komentarima
+- Podešavanja profila: podaci, lozinka i avatar
 
 ## Pokretanje
 
-```bash
-git clone https://github.com/camparevic22/RoboRoots-Inovation-Project-Backend.git
-cd RoboRoots-Inovation-Project-Backend
-
-python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Napravi `.env` fajl u korenu projekta:
-
-```
-DATABASE_URL=postgresql://korisnik:lozinka@localhost:5432/roboroots
-ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
-```
-
-`DATABASE_URL` je obavezan. `ALLOWED_ORIGINS` je opcion i podrazumevano već sadrži adrese iz primera i `http://localhost:3000`.
-
-Napravi bazu i tabele (SQL iz odeljka ispod sačuvaj kao `schema.sql`), pa pokreni server:
+1. Pokreni [backend](https://github.com/camparevic22/RoboRoots-Inovation-Project-Backend) na `http://127.0.0.1:8000`.
+2. Pokreni statički server iz korena ovog projekta:
 
 ```bash
-createdb roboroots
-psql -d roboroots -f schema.sql
-uvicorn app.main:app --reload
+git clone https://github.com/camparevic22/RoboRoots-Inovation-Project-Frontend.git
+cd RoboRoots-Inovation-Project-Frontend
+python3 -m http.server 5500
 ```
 
-API je na <http://127.0.0.1:8000>, a interaktivna dokumentacija na <http://127.0.0.1:8000/docs>.
+3. Otvori <http://localhost:5500>.
 
-## Šema baze
+Koristi port 5500, jer ga backend podrazumevano dozvoljava (CORS). Stranice koriste apsolutne putanje (`/src/...`), pa otvaranje fajla duplim klikom neće raditi.
 
-Šema je rekonstruisana iz upita u `app/db.py`. Ako već imate svoju bazu, ona ima prednost.
-
-```sql
-CREATE TABLE korisnik (
-    idkorisnika   SERIAL PRIMARY KEY,
-    ime           VARCHAR(40)  NOT NULL,
-    prezime       VARCHAR(40)  NOT NULL,
-    mail          VARCHAR(100) NOT NULL UNIQUE,
-    korisnickoime VARCHAR(40)  NOT NULL UNIQUE,
-    lozinka       TEXT         NOT NULL,
-    uloga         VARCHAR(20)  NOT NULL DEFAULT 'korisnik',
-    avatar        TEXT
-);
-
-CREATE TABLE objava (
-    idobjave    SERIAL PRIMARY KEY,
-    idkorisnika INTEGER      NOT NULL REFERENCES korisnik ON DELETE CASCADE,
-    naziv       VARCHAR(100) NOT NULL,
-    opis        VARCHAR(1000) NOT NULL,
-    slika       TEXT,
-    datum       TIMESTAMPTZ  NOT NULL DEFAULT now()
-);
-
-CREATE TABLE lajk (
-    idobjave    INTEGER     NOT NULL REFERENCES objava ON DELETE CASCADE,
-    idkorisnika INTEGER     NOT NULL REFERENCES korisnik ON DELETE CASCADE,
-    datum       TIMESTAMPTZ NOT NULL DEFAULT now(),
-    PRIMARY KEY (idobjave, idkorisnika)
-);
-
-CREATE TABLE komentar (
-    idkomentara SERIAL PRIMARY KEY,
-    idobjave    INTEGER     NOT NULL REFERENCES objava ON DELETE CASCADE,
-    idkorisnika INTEGER     NOT NULL REFERENCES korisnik ON DELETE CASCADE,
-    tekst       VARCHAR(500) NOT NULL,
-    datum       TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-```
-
-## Rute
-
-| Metoda | Putanja | Ulaz | Namena |
-|---|---|---|---|
-| POST | `/korisnici` | JSON: `ime`, `prezime`, `mail`, `korisnickoime`, `lozinka` (8 do 128 znakova) | Registracija |
-| POST | `/korisnici/login` | JSON: `korisnickoime`, `lozinka` | Prijava |
-| PUT | `/korisnici/{idkorisnika}` | JSON: podaci naloga, opciono `lozinka` i `avatar` | Izmena naloga |
-| GET | `/korisnici/{idkorisnika}/notifications` | `?limit=` | Obaveštenja o lajkovima i komentarima |
-| GET | `/posts` | `?limit=&offset=` | Sve objave, najnovije prve |
-| POST | `/korisnici/{idkorisnika}/posts` | JSON: `naziv`, `opis`, opciono `slika` | Nova objava |
-| GET | `/posts/{idkorisnika}/posts` | `?limit=&offset=` | Objave jednog korisnika |
-| DELETE | `/posts/{idobjave}` | | Brisanje objave |
-| GET | `/posts/{idobjave}/like` | `?idkorisnika=` | Stanje lajka |
-| POST | `/posts/{idobjave}/like` | `?idkorisnika=` | Dodavanje ili uklanjanje lajka |
-| GET | `/posts/{idobjave}/comment` | `?idkorisnika=` | Broj komentara i da li je korisnik komentarisao |
-| GET | `/posts/{idobjave}/comments` | | Lista komentara |
-| POST | `/posts/{idobjave}/comments` | `?idkorisnika=`, JSON: `tekst` (do 500 znakova) | Novi komentar |
+Adresa backenda upisana je na početku fajlova u `src/scripts/` (konstanta `API`).
 
 ## Struktura
 
 ```
 .
-├── app/
-│   ├── main.py       # FastAPI aplikacija, CORS i rute
-│   ├── db.py         # Konekcija i SQL upiti
-│   └── schemas.py    # Pydantic modeli
-├── requirements.txt
-└── __init__.py       # Provera verzije Pythona
+├── index.html              # Početna (feed)
+└── src/
+    ├── pages/
+    │   ├── login.html
+    │   ├── register.html
+    │   ├── post.html           # Nova objava
+    │   ├── myposts.html
+    │   ├── notification.html
+    │   └── settings.html
+    ├── scripts/                # feed, login, register, post, myposts,
+    │                           # notification, settings, logout
+    ├── styles/
+    └── photos/
+        └── logo.png
 ```
 
 ## Poznata ograničenja
 
-- Nema autentifikacije posle prijave: rute veruju prosleđenom ID-ju, pa API nije spreman za javnu upotrebu.
-- Lista komentara ne vraća korisničko ime autora.
-
-Lozinke se čuvaju heširane (scrypt sa nasumičnim saltom).
+- Prijava se pamti samo u `localStorage`, bez tokena, pa aplikacija još nije spremna za javnu upotrebu.
+- Komentari drugih korisnika prikazuju se kao "Korisnik #ID", bez korisničkog imena.
