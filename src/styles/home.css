@@ -322,3 +322,31 @@ main hr {
 .komentar-forma button:hover {
     background: #e5e7eb;
 }
+
+.autor-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.objava-zaglavlje {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.autor-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.datum {
+    margin-left: auto;
+    color: #8a8d91;
+    font-size: 13px;
+}

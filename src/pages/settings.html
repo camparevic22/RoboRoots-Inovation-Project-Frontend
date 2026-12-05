@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Podešavanja profila - RoboRoots</title>
+    <link rel="stylesheet" href="../styles/settings.css" />
+</head>
+<body>
+    <form class="kartica" id="settingsForm">
+        <div class="avatar-sekcija">
+            <img id="avatarPreview" class="avatar-pregled" alt="Avatar" />
+            <div class="avatar-info">
+                <h2 id="prikazIme">@korisnik</h2>
+                <p>Izmeni podatke profila i profilnu sliku</p>
+            </div>
+        </div>
+
+        <div class="red">
+            <div class="polje">
+                <input type="text" id="ime" placeholder="Ime" maxlength="40"  />
+            </div>
+            <div class="polje">
+                <input type="text" id="prezime" placeholder="Prezime" maxlength="40"  />
+            </div>
+        </div>
+
+        <div class="polje">
+            <input type="text" id="korisnickoime" placeholder="Korisničko ime" maxlength="40"  />
+        </div>
+
+        <div class="polje">
+            <input type="email" id="mail" placeholder="Email adresa" maxlength="100"  />
+        </div>
+
+        <div class="polje">
+            <input type="password" id="lozinka" placeholder="Nova lozinka (ostavi prazno ako ne menjaš)" minlength="8" maxlength="128" />
+        </div>
+
+        <div class="file-box">
+            <label for="avatarInput">Avatar (opciono, do 5 MB)</label>
+            <div class="file-kontrole">
+                <input type="file" id="avatarInput" accept="image/*" />
+                <button type="button" class="ukloni-avatar" id="ukloniAvatarBtn">Ukloni</button>
+            </div>
+        </div>
+
+        <p class="status" id="statusMsg"></p>
+
+        <div class="dugmad">
+            <a href="../../index.html" class="btn btn-otkazi">Otkaži</a>
+            <button type="submit" class="btn btn-sacuvaj">Sačuvaj</button>
+        </div>
+    </form>
+
+    <script src="../scripts/settings.js"></script>
+</body>
+</html>

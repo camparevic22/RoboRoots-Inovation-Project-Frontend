@@ -62,6 +62,14 @@ function napraviKarticuObjave(post) {
     const zaglavlje = document.createElement("div");
     zaglavlje.className = "objava-zaglavlje";
 
+    if (post.idkorisnika === ulogovaniKorisnik.idkorisnika && ulogovaniKorisnik.avatar) {
+        const avatarImg = document.createElement("img");
+        avatarImg.className = "autor-avatar";
+        avatarImg.src = ulogovaniKorisnik.avatar;
+        avatarImg.alt = ulogovaniKorisnik.korisnickoime;
+        zaglavlje.append(avatarImg);
+    }
+
     const autor = document.createElement("span");
     autor.className = "autor";
     autor.textContent = prikaziImeAutora(post.idkorisnika);
