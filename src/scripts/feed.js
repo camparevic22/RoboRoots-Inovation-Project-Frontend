@@ -24,8 +24,11 @@ function formatirajDatum(isoString) {
     });
 }
 
-function prikaziImeAutora(idkorisnika) {
-    return idkorisnika === ulogovaniKorisnik.idkorisnika
+function prikaziImeAutora(idkorisnika, korisnickoime = null) {
+    if (korisnickoime) {
+        return `@${korisnickoime}`;
+    }
+    return Number(idkorisnika) === Number(ulogovaniKorisnik.idkorisnika)
         ? `@${ulogovaniKorisnik.korisnickoime}`
         : `Korisnik #${idkorisnika}`;
 }
@@ -39,7 +42,7 @@ function napraviElementKomentara(kom) {
 
     const autor = document.createElement("span");
     autor.className = "komentar-autor";
-    autor.textContent = prikaziImeAutora(kom.idkorisnika);
+    autor.textContent = prikaziImeAutora(kom.idkorisnika, kom.korisnickoime);
 
     const datum = document.createElement("span");
     datum.className = "datum";
@@ -62,17 +65,20 @@ function napraviKarticuObjave(post) {
     const zaglavlje = document.createElement("div");
     zaglavlje.className = "objava-zaglavlje";
 
-    if (post.idkorisnika === ulogovaniKorisnik.idkorisnika && ulogovaniKorisnik.avatar) {
+    const jeMojaObjava = Number(post.idkorisnika) === Number(ulogovaniKorisnik.idkorisnika);
+    const avatarSrc = post.avatar || (jeMojaObjava ? ulogovaniKorisnik.avatar : null);
+
+    if (avatarSrc) {
         const avatarImg = document.createElement("img");
         avatarImg.className = "autor-avatar";
-        avatarImg.src = ulogovaniKorisnik.avatar;
-        avatarImg.alt = ulogovaniKorisnik.korisnickoime;
+        avatarImg.src = avatarSrc;
+        avatarImg.alt = post.korisnickoime || "Avatar";
         zaglavlje.append(avatarImg);
     }
 
     const autor = document.createElement("span");
     autor.className = "autor";
-    autor.textContent = prikaziImeAutora(post.idkorisnika);
+    autor.textContent = prikaziImeAutora(post.idkorisnika, post.korisnickoime);
 
     const datum = document.createElement("span");
     datum.className = "datum";
@@ -109,11 +115,11 @@ function napraviKarticuObjave(post) {
     const commentBtn = document.createElement("button");
     commentBtn.type = "button";
     commentBtn.className = "akcija-btn";
-    commentBtn.textContent = "💬";
+    commentBtn.textContent = "💬 0";
 
     akcije.append(likeBtn, commentBtn);
 
-    if (post.idkorisnika === ulogovaniKorisnik.idkorisnika) {
+    if (jeMojaObjava) {
         const deleteBtn = document.createElement("button");
         deleteBtn.type = "button";
         deleteBtn.className = "akcija-btn obrisi-btn";
@@ -158,6 +164,14 @@ function napraviKarticuObjave(post) {
             if (!data) return;
             likeBtn.classList.toggle("lajkovano", data.lajkovano);
             likeBtn.textContent = `${data.lajkovano ? "♥" : "♡"} ${data.broj_lajkova}`;
+        })
+        .catch(console.error);
+
+    fetch(`${API}/posts/${post.idobjave}/comment?idkorisnika=${ulogovaniKorisnik.idkorisnika}`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+            if (!data) return;
+            commentBtn.textContent = `💬 ${data.broj_komentara}`;
         })
         .catch(console.error);
 
