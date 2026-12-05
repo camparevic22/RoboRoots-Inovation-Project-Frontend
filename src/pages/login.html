@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="rs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roboroots / Login</title>
+    <link rel="stylesheet" href="../styles/logreg.css">
+    <script src="/src/scripts/login.js" defer></script>
+</head>
+
+<body>
+    <div class='login-container'>
+        <h2 class='login-text'>Dobrodosli nazad!</h2>
+        <h3 class='login-subtext'>Uloguj se u svoj EcoWatch account</h3>
+
+        <form id="login-form" class='login-form'>
+            <h4>Korisničko ime</h4>
+            <input class='login-input' type="text" id="korisnickoime" placeholder="Korisniscko ime"
+                name="korisnickoime" required>
+            <h4>Lozinka</h4>
+            <input class='login-input' type="password" id="lozinka" placeholder="Lozinka" name="lozinka"
+                required>
+            <button class='login-button' type="submit"><p>Log in</p></button>
+            <p id = 'greska'></p>
+        </form>
+
+        <hr>
+        <h2 class='login-new-to-text'>Prvi put koristiš EcoWatch?</h2>
+        <button class='login-new-to-button' type="button"><a href='/src/pages/register.html'>Registruj se</a></button>
+    </div>
+</body>
+
+</html>

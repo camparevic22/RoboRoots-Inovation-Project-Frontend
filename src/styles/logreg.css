@@ -1,0 +1,136 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000001;
+    color: white;
+    min-height: 100vh;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container,
+.register-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    background-color: #010106;
+    padding: 24px 20px;
+    border-radius: 16px;
+}
+
+.login-container {
+    gap: 24px;
+    max-width: 350px;
+}
+
+.register-container {
+    gap: 14px;
+    max-width: 450px;
+    margin: 20px 0;
+}
+
+h2,
+h3 {
+    margin: 0;
+    text-align: center;
+}
+
+h3 {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #a0a0b8;
+}
+
+h4 {
+    color: white;
+    font-size: larger;
+    margin: 5px;
+}
+
+hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid #25253a;
+}
+
+.login-form,
+.register-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.login-form {
+    gap: 12px;
+}
+
+.register-form {
+    gap: 5px;
+}
+
+.login-input,
+.register-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #25253a;
+    border-radius: 12px;
+    background-color: #0b0b1f;
+    color: white;
+    font-size: 1rem;
+}
+
+.login-input:focus,
+.register-input:focus {
+    outline: 2px solid #6c6cff;
+}
+
+.login-button,
+.register-button {
+    width: 100%;
+    padding: 2px;
+    margin-top: 8px;
+    border: 1px solid black;
+    border-radius: 12px;
+    background-color: white;
+    color: black;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-new-to-text,
+.register-already-have-account {
+    font-size: 1rem;
+}
+
+.login-new-to-button,
+.register-already-have-account-button {
+    width: 80%;
+    padding: 0;
+    border: 1px solid black;
+    border-radius: 12px;
+    background-color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.login-new-to-button a,
+.register-already-have-account-button a {
+    display: block;
+    padding: 10px;
+    color: black;
+    text-decoration: none;
+}
+
+.login-button:hover,
+.register-button:hover,
+.login-new-to-button:hover,
+.register-already-have-account-button:hover {
+    opacity: 0.85;
+}

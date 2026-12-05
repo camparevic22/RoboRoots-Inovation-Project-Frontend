@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboRoots / Objava</title>
+    <script defer src = '/src/scripts/post.js'></script>
+    <link rel="stylesheet" href="/src/styles/post.css">
+</head>
+<body>
+    <dialog id="post-dialog">
+        <form id="forma">
+            <input type="text" name="naziv" placeholder="Naslov" aria-label="Naslov" maxlength="80" required>
+            <textarea name="opis" placeholder="Podeli svoje iskustvo..." aria-label="Opis" maxlength="500" rows="5" required></textarea>
+            <small class="sivo" id="brojac">0 / 500</small>
+            <label class="sivo">Slika (opciono, do 5 MB)
+                <input type="file" id="fajl" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <div class="dugmad">
+                <button type="button" id="zatvori">Otkaži</button>
+                <button type="submit" class="primarno" id="salji">Objavi</button>
+            </div>
+            <div class="greska"></div>
+        </form>
+    </dialog>
+</body>
+</html>

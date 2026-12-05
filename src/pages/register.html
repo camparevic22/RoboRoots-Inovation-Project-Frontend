@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="rs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboRoots / Register</title>
+    <link rel="stylesheet" href="../styles/logreg.css">
+</head>
+
+<body>
+    <div class='register-container'>
+        <h2 class='register-text'>EcoWatch</h2>
+        <h3 class='register-subtext'>Napravi svoj nalog</h3>
+
+        <form class='register-form' id="register-form">
+            <h4>Korisničko ime</h4>
+            <input class='register-input' type="text" id="korisnickoime" placeholder="zdravko"
+                name="korisnickoime" required>
+            <h4>Ime</h4>
+            <input class='register-input' type="text" id="ime" placeholder="Luka" name="ime" required>
+            <h4>Prezime</h4>
+            <input class='register-input' type="text" id="prezime" placeholder="Petrovic"
+                name="prezime" required>
+            <h4>Mail</h4>
+            <input class='register-input' type="email" id="mail" placeholder="luka@primer.com"
+                name="mail" required>
+            <h4>Lozinka</h4>
+            <input class='register-input' type="password" id="lozinka" placeholder="******"
+                name="lozinka" required>
+            <p id = 'greska'></p>
+            <hr>
+
+            <button class='register-button' type="submit"><p>Register</p></button>
+
+        </form>
+        <h2 class='register-already-have-account'>Već imas nalog?</h2>
+        <button class='register-already-have-account-button' type="button"><a href='/src/pages/login.html'>Uloguj se</a></button>
+
+    </div>
+    <script src="/src/scripts/register.js"></script>
+</body>
+
+</html>
