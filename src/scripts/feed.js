@@ -113,6 +113,45 @@ function napraviKarticuObjave(post) {
 
     akcije.append(likeBtn, commentBtn);
 
+    if (post.idkorisnika === ulogovaniKorisnik.idkorisnika) {
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "akcija-btn obrisi-btn";
+        deleteBtn.textContent = "🗑️ Obriši";
+
+        let potvrda = false;
+        let resetTimer = null;
+
+        deleteBtn.addEventListener("click", async () => {
+            if (!potvrda) {
+                potvrda = true;
+                deleteBtn.textContent = "Potvrdi brisanje?";
+                deleteBtn.classList.add("potvrdi-brisanje");
+
+                resetTimer = setTimeout(() => {
+                    potvrda = false;
+                    deleteBtn.textContent = "🗑️ Obriši";
+                    deleteBtn.classList.remove("potvrdi-brisanje");
+                }, 3000);
+                return;
+            }
+
+            clearTimeout(resetTimer);
+            try {
+                const res = await fetch(`${API}/posts/${post.idobjave}`, {
+                    method: "DELETE",
+                });
+                if (res.ok) {
+                    article.remove();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        akcije.append(deleteBtn);
+    }
+
     fetch(`${API}/posts/${post.idobjave}/like?idkorisnika=${ulogovaniKorisnik.idkorisnika}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {

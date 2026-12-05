@@ -350,3 +350,18 @@ main hr {
     color: #8a8d91;
     font-size: 13px;
 }
+
+.obrisi-btn {
+    margin-left: auto;
+    color: #8a8d91;
+}
+
+.obrisi-btn:hover {
+    background: rgba(255, 0, 55, 0.12);
+    color: #ff0037;
+}
+.obrisi-btn.potvrdi-brisanje {
+    background: #ff0037;
+    color: #ffffff;
+    font-weight: 600;
+}
